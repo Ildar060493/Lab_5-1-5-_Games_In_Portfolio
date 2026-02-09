@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра на реакцию</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <h1>Игра на скорость реакции ⚡</h1>
+    <div id="reactionGame" style="position: relative; width: 400px; height: 300px; border: 2px solid #000; margin: 20px auto;">
+        <button id="targetBtn" style="position: absolute; display: none;">НАЖМИ</button>
+        <div id="stats" style="margin-top: 10px; text-align: center;">
+            ⏱ Время: <span id="time">30</span> сек<br>
+            ✅ Успешные нажатия: <span id="hits">0</span><br>
+            🕹 Средняя реакция: <span id="avg">0</span> мс
+        </div>
+        <div style="text-align: center; margin-top: 10px;">
+            <button id="resetBtn">Сбросить игру</button>
+        </div>
+    </div>
+
+    <script src="../js/reaction.js"></script>
+</body>
+</html>

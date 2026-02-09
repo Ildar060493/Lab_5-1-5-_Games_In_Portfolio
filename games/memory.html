@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Практическая №4 — Memory Game</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .memory-game {
+            max-width: 500px;
+            margin: 140px auto;
+            text-align: center;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .card {
+            width: 100px;
+            height: 100px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,255,224,0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .card.open {
+            background: #00ffe0;
+            color: #121212;
+            transform: scale(1.05);
+        }
+
+        .card.matched {
+            background: #28a745;
+            color: #fff;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="../index.html">Главная</a>
+    </nav>
+</header>
+
+<div class="memory-game">
+    <h2>Практическая работа №4</h2>
+    <p>Игра на память (Memory Game)</p>
+
+    <p>⏱ Время: <span id="time">0</span> сек</p>
+    <p>✔ Найдено пар: <span id="pairs">0</span>/8</p>
+
+    <div class="memory-grid" id="game"></div>
+    <br>
+    <button id="restartBtn">Начать заново</button>
+</div>
+
+<script src="../js/memory.js"></script>
+</body>
+</html>

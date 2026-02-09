@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шахматы ♟️</title>
+<!-- Подключаем основной стиль сайта -->
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  /* --- Шахматная доска --- */
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px 50px 20px;
+    background: #121212; /* совпадает с фоном сайта */
+    color: #fff;
+  }
+
+  h1 {
+    color: #00ffe0;
+    margin-bottom: 15px;
+    font-size: 2.5rem;
+  }
+
+  #board {
+    display: grid;
+    grid-template-columns: repeat(8, 60px);
+    grid-template-rows: repeat(8, 60px);
+    gap: 0;
+    border: 2px solid #00ffe0;
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+
+  .cell {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    border-radius: 6px;
+  }
+
+  .light { background: #2c2c2c; }
+  .dark { background: #1e1e1e; }
+
+  .cell:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0, 255, 224, 0.3);
+  }
+
+  .highlight { background: rgba(0,255,224,0.4); }
+  .capture { background: rgba(255,87,34,0.5); }
+
+  #status {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #00ffe0;
+  }
+
+  #newGameBtn {
+    margin-top: 20px;
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #00ffe0, #1e90ff);
+    color: #121212;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  #newGameBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00ffe0;
+  }
+</style>
+</head>
+<body>
+
+<h1>Шахматы ♟️</h1>
+<div id="status">Ход: Белые</div>
+<div id="board"></div>
+<button id="newGameBtn">Новая игра</button>
+
+<script>
+const PIECE_SYMBOLS = {
+  white: { king: '♔', queen: '♕', rook: '♖', bishop: '♗', knight: '♘', pawn: '♙' },
+  black: { king: '♚', queen: '♛', rook: '♜', bishop: '♝', knight: '♞', pawn: '♟' }
+};
+
+let board = [];
+let turn = 'white';
+let selectedPiece = null;
+const boardEl = document.getElementById('board');
+const statusEl = document.getElementById('status');
+
+function createEmptyBoard() {
+  board = [];
+  for (let r = 0; r < 8; r++) {
+    const row = [];
+    for (let c = 0; c < 8; c++) row.push(null);
+    board.push(row);
+  }
+}
+
+function setupPieces() {
+  const order = ['rook','knight','bishop','queen','king','bishop','knight','rook'];
+  for (let i = 0; i < 8; i++) {
+    board[0][i] = {type: order[i], color:'black'};
+    board[1][i] = {type: 'pawn', color:'black'};
+    board[6][i] = {type: 'pawn', color:'white'};
+    board[7][i] = {type: order[i], color:'white'};
+  }
+}
+
+function renderBoard() {
+  boardEl.innerHTML = '';
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const cell = document.createElement('div');
+      cell.classList.add('cell');
+      cell.classList.add((r+c)%2===0 ? 'light' : 'dark');
+      cell.dataset.row = r;
+      cell.dataset.col = c;
+      const piece = board[r][c];
+      if(piece) cell.textContent = PIECE_SYMBOLS[piece.color][piece.type];
+      boardEl.appendChild(cell);
+    }
+  }
+}
+
+function getValidMoves(piece, row, col) {
+  const moves = [];
+  if(!piece) return moves;
+  const directions = {
+    pawn: piece.color==='white'? [[-1,0],[-2,0],[-1,-1],[-1,1]] : [[1,0],[2,0],[1,-1],[1,1]],
+    rook: [[1,0],[-1,0],[0,1],[0,-1]],
+    bishop: [[1,1],[1,-1],[-1,1],[-1,-1]],
+    queen: [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]],
+    king: [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]],
+    knight: [[2,1],[1,2],[-1,2],[-2,1],[-2,-1],[-1,-2],[1,-2],[2,-1]]
+  };
+  const steps = piece.type==='pawn'?1: piece.type==='king'||piece.type==='knight'?1:8;
+  for(const [dr,dc] of directions[piece.type]) {
+    for(let s=1;s<=steps;s++){
+      const nr=row+dr*s, nc=col+dc*s;
+      if(nr<0||nr>7||nc<0||nc>7) break;
+      const target=board[nr][nc];
+      if(piece.type==='pawn') {
+        if(dc===0 && !target){
+          moves.push([nr,nc]);
+          if((piece.color==='white' && row===6)||(piece.color==='black' && row===1)) {
+            const jump = nr+dr;
+            if(board[jump]&&board[jump][nc]===null) moves.push([jump,nc]);
+          }
+        }
+        if(dc!==0 && target && target.color!==piece.color) moves.push([nr,nc]);
+        break;
+      } else {
+        if(!target) moves.push([nr,nc]);
+        else { if(target.color!==piece.color) moves.push([nr,nc]); break; }
+      }
+      if(piece.type==='king'||piece.type==='knight') break;
+    }
+  }
+  return moves;
+}
+
+function highlightMoves(moves) {
+  for(const [r,c] of moves) {
+    const cell = boardEl.querySelector(`.cell[data-row='${r}'][data-col='${c}']`);
+    if(board[r][c]) cell.classList.add('capture'); else cell.classList.add('highlight');
+  }
+}
+
+function clearHighlights() {
+  boardEl.querySelectorAll('.cell').forEach(c=>c.classList.remove('highlight','capture'));
+}
+
+function movePiece(fromRow, fromCol, toRow, toCol) {
+  board[toRow][toCol] = board[fromRow][fromCol];
+  board[fromRow][fromCol] = null;
+  selectedPiece = null;
+  clearHighlights();
+  renderBoard();
+  turn = turn==='white'?'black':'white';
+  statusEl.textContent = `Ход: ${turn==='white'?'Белые':'Черные'}`;
+  if(turn==='black') setTimeout(computerMove,500);
+}
+
+boardEl.addEventListener('click', e=>{
+  if(turn!=='white') return;
+  const cell = e.target.closest('.cell');
+  if(!cell) return;
+  const row = parseInt(cell.dataset.row);
+  const col = parseInt(cell.dataset.col);
+  const piece = board[row][col];
+  if(selectedPiece){
+    const moves = getValidMoves(selectedPiece.piece, selectedPiece.row, selectedPiece.col);
+    if(moves.some(m=>m[0]===row&&m[1]===col)){
+      movePiece(selectedPiece.row, selectedPiece.col, row, col);
+    } else { selectedPiece=null; clearHighlights(); }
+  } else {
+    if(piece && piece.color==='white'){
+      selectedPiece = {piece,row,col};
+      const moves = getValidMoves(piece,row,col);
+      clearHighlights();
+      highlightMoves(moves);
+    }
+  }
+});
+
+function computerMove() {
+  const pieces = [];
+  for(let r=0;r<8;r++){
+    for(let c=0;c<8;c++){
+      if(board[r][c] && board[r][c].color==='black') pieces.push({piece:board[r][c],row:r,col:c});
+    }
+  }
+  const allMoves=[];
+  for(const p of pieces){
+    const moves = getValidMoves(p.piece,p.row,p.col);
+    moves.forEach(m=>allMoves.push({from:p,to:[m[0],m[1]]}));
+  }
+  if(allMoves.length===0) { alert('Игра окончена!'); return; }
+  const choice = allMoves[Math.floor(Math.random()*allMoves.length)];
+  movePiece(choice.from.row, choice.from.col, choice.to[0], choice.to[1]);
+}
+
+document.getElementById('newGameBtn').addEventListener('click', ()=>{ startGame(); });
+
+function startGame() {
+  createEmptyBoard();
+  setupPieces();
+  renderBoard();
+  turn='white';
+  statusEl.textContent = 'Ход: Белые';
+  selectedPiece=null;
+}
+
+startGame();
+</script>
+</body>
+</html>
+

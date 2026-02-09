@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#skills">Навыки</a>
+            <a href="#education">Образование</a>
+            <a href="#projects">Проекты</a>
+            <a href="#games" id="games-link">Мини-игры ▼</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Главная секция -->
+        <section id="home">
+            <h1>Привет, я студент</h1>
+            <div class="roles">Разработчик</div>
+            <p>Это мой первый сайт-портфолио для лабораторной № 1</p>
+            <button>Контакт</button>
+        </section>
+
+        <!-- Навыки -->
+        <section id="skills">
+            <h2>Навыки</h2>
+
+            <h3>Hard Skills</h3>
+            <div class="skill">
+                <span>HTML</span>
+                <progress value="50" max="100"></progress>
+            </div>
+            <div class="skill">
+                <span>Java</span>
+                <progress value="40" max="100"></progress>
+            </div>
+            <div class="skill">
+                <span>JavaScript</span>
+                <progress value="40" max="100"></progress>
+            </div>
+            </div>
+
+            <h3>Soft Skills</h3>
+            <ul>
+                <li>Командная работа</li>
+                <li>Критическое мышление</li>
+                <li>Коммуникабельность</li>
+            </ul>
+
+            <h3>Languages</h3>
+            <ul>
+                <li>Английский — Beginner</li>
+                <li>Русккий — Native</li>
+            </ul>
+        </section>
+
+        <!-- Образование -->
+        <section id="education">
+            <h2>Образование</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Университет</h3>
+                    <span>2023 — настоящее время</span>
+                    <p>Бакалавр, Информационные системы</p>
+                    <p>Основное обучение по специальности</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Университет им. Торайгырова</h3>
+                    <span>2023</span>
+                    <p>Обучение</p>
+                    <p>Введение в программирование и ИТ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Достижения -->
+        <section id="achievements">
+            <h2>Достижения</h2>
+
+            <div class="achievements">
+                <article class="achievement-card">
+                    <h3>Участие в разработке ПО</h3>
+                    <span>2019–2025</span>
+                    <p>Управление рисками и управление капиталом на фондовом рынке (Nasdaq, Forex и др.).</p>
+                </article>
+
+                <article class="achievement-card">
+                    <h3>Сертификаты</h3>
+                    <span>2024</span>
+                    <p>Курс «Основы веб-разработки»</p>
+                </article>
+
+                <article class="achievement-card">
+                    <h3>Дополнительные участия</h3>
+                    <span>2023–2025</span>
+                    <p>Различные проекты и курсы, повышение квалификации в области разработки ПО и финансовых систем.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Проекты -->
+        <section id="projects">
+            <h2>Проекты</h2>
+
+            <div class="projects">
+                <article class="project-card">
+                    <h3>Сайт-портфолио</h3>
+                    <p>Личный сайт для демонстрации навыков и проектов.</p>
+                    <p><strong>Технологии:</strong> HTML, CSS, JavaScript</p>
+                    <a href="https://github.com/USERNAME/Lab_1_Portfolio" target="_blank">GitHub</a>
+                </article>
+
+                <article class="project-card">
+                    <h3>Учебный проект</h3>
+                    <p>Учебная работа в рамках курса программирования.</p>
+                    <p><strong>Технологии:</strong> Java, OOP</p>
+                    <a href="#" target="_blank">GitHub</a>
+                </article>
+
+                <article class="project-card">
+                    <h3>Мини-приложение</h3>
+                    <p>Простое приложение для практики навыков.</p>
+                    <p><strong>Технологии:</strong>HTML, JavaScript</p>
+                    <a href="#" target="_blank">GitHub</a>
+                </article>
+
+                <article class="project-card">
+                    <h3>Симулятор управления капиталом</h3>
+                    <p>Программа для управления рисками и увеличения доходов на фондовом рынке (Nasdaq, Forex и др.).
+                        Симулятор позволяет тренироваться и видеть, как управлением капиталом делают деньги на фондовом
+                        рынке профессиональные трейдеры и инвесторы.</p>
+                    <p><strong>Технологии:</strong> HTML, JavaScript</p>
+                    <a href="#" target="_blank">GitHub</a>
+                </article>
+            </div>
+        </section>
+        <section id="games">
+    <h2>Мини-игры</h2>
+
+    <div class="projects">
+        <article class="project-card">
+            <h3>Кликер</h3>
+            <p>Игра на скорость кликов</p>
+            <a href="games/clicker.html">Играть</a>
+        </article>
+
+        <article class="project-card">
+            <h3>Генератор приключений</h3>
+            <p>Случайные истории</p>
+            <a href="games/adventure.html">Играть</a>
+        </article>
+
+        <article class="project-card">
+            <h3>Угадай число</h3>
+            <p>Логическая мини-игра</p>
+            <a href="games/guess.html">Играть</a>
+        </article>
+        <article class="project-card">
+    <h3>Игра на реакцию</h3>
+    <p>Нажимай на кнопку как можно быстрее</p>
+    <a href="games/reaction.html">Играть</a>
+</article>
+ <article class="project-card">
+        <h3>Крестики-нолики</h3>
+        <p>Игра для двух игроков. Ставь X или O и выигрывай!</p>
+        <a href="games/tic-tac-toe.html">Играть</a>
+    </article>
+    <article class="project-card">
+    <h3>Лабиринт</h3>
+    <p>Найди выход из лабиринта, управляя персонажем стрелками</p>
+    <a href="games/maze.html">Играть</a>
+</article>
+<article class="project-card">
+    <h3>Memory Game (4 Практическая) </h3>
+    <p>Игра на память с таймером</p>
+    <a href="games/memory.html">Играть</a>
+</article>
+<article class="project-card">
+    <h3>Шахматы ♟️</h3>
+    <a href="games/chess.html">Играть</a>
+</article>
+    </div>
+</section>
+
+
+        <!-- Контакты -->
+        <section id="contacts">
+            <h2>Контакты</h2>
+
+            <form id="contact-form">
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Сообщение:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Отправить</button>
+            </form>
+
+            <p>Email: <a href="mailto:student@example.com">student@example.com</a></p>
+            <p>Город: Алматы</p>
+
+            <div class="social-links">
+                <a href="https://github.com/USERNAME" target="_blank">GitHub</a>
+                <a href="https://t.me/USERNAME" target="_blank">Telegram</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

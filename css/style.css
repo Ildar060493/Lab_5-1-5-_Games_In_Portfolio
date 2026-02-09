@@ -1,0 +1,446 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* --- НАВИГАЦИЯ --- */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 20px;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: #00ffe0;
+  width: 0;
+  transition: width 0.3s;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: #00ffe0;
+}
+
+/* --- СЕКЦИИ --- */
+section {
+  padding: 120px 20px;
+  min-height: 100vh;
+}
+
+/* --- HERO (#home) --- */
+#home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+}
+
+#home h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #00ffe0;
+}
+
+.roles {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #fff;
+  transition: opacity 0.5s ease-in-out;
+}
+
+#home button {
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #00ffe0, #1e90ff);
+  color: #121212;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+#home button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00ffe0;
+}
+
+/* --- НАВЫКИ (#skills) --- */
+#skills {
+  background: #1e1e1e;
+}
+
+.skill {
+  margin-bottom: 15px;
+  max-width: 400px;
+}
+
+.skill span {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+progress {
+  width: 100%;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #333;
+}
+
+progress::-webkit-progress-bar {
+  background: #333;
+}
+
+progress::-webkit-progress-value {
+  background: #00ffe0;
+  transition: width 0.5s;
+}
+
+/* --- ДОСТИЖЕНИЯ (#achievements) --- */
+#achievements {
+  background: #121212;
+}
+
+.achievements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.achievement-card {
+  background: rgba(30, 30, 30, 0.9);
+  padding: 20px;
+  width: 250px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 255, 224, 0.2);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.achievement-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 255, 224, 0.4);
+}
+
+.achievement-card span {
+  font-size: 14px;
+  color: #00ffe0;
+}
+
+/* --- ПРОЕКТЫ (#projects) --- */
+#projects {
+  background: #1e1e1e; /* фон секции */
+}
+
+.project-card {
+  background: rgba(30, 30, 30, 0.9); /* фон карточки игры */
+  padding: 20px;
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 255, 224, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin-bottom: 20px;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 255, 224, 0.4);
+}
+
+
+/* --- КОНТАКТЫ (#contacts) --- */
+#contacts {
+  background: #121212;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+#contact-form {
+  max-width: 450px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#contact-form input,
+#contact-form textarea {
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #1e1e1e;
+  color: #fff;
+}
+
+#contact-form button {
+  padding: 12px;
+  background: linear-gradient(90deg, #00ffe0, #1e90ff);
+  border: none;
+  border-radius: 25px;
+  color: #121212;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+#contact-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00ffe0;
+}
+
+/* --- СОЦИАЛЬНЫЕ ССЫЛКИ --- */
+.social-links a {
+  margin: 0 10px;
+  color: #00ffe0;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: #1e90ff;
+}
+
+/* --- ПОДСВЕТКА АКТИВНОЙ ССЫЛКИ --- */
+nav a.active {
+  color: #00ffe0;
+}
+#games {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card a {
+  position: relative;
+  z-index: 2;
+}
+#targetBtn {
+    position: absolute;
+    display: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    background-color: #ff5722;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* При наведении кнопка чуть увеличивается и светится */
+#targetBtn:hover {
+    transform: scale(1.1);
+    background-color: #ff7043;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* При нажатии кнопка “прыгает” */
+#targetBtn:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+
+/* Появление кнопки плавно */
+.show-btn {
+    display: block;
+    animation: fadeInJump 0.4s ease forwards;
+}
+
+@keyframes fadeInJump {
+    0% { opacity: 0; transform: translateY(-20px) scale(0.8); }
+    50% { opacity: 1; transform: translateY(0) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+/* --- Крестики-нолики --- */
+#ticTacToeGame {
+    text-align: center;
+    margin-top: 50px;
+}
+
+#ticTacToeGame h2 {
+    color: #00ffe0;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.scoreboard span {
+    color: #ff5722;
+    font-weight: bold;
+}
+
+/* Игровое поле */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.cell {
+    background: #1e1e1e;
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    color: #fff;
+    border-radius: 10px;
+}
+
+.cell:hover {
+    background: #2c2c2c;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,255,224,0.3);
+}
+
+.cell.x {
+    color: #ff5722; /* X — оранжевый */
+}
+
+.cell.o {
+    color: #00ffe0; /* O — бирюзовый */
+}
+
+/* Анимация появления символа при клике */
+.cell.show {
+    animation: popIn 0.3s ease forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Сообщения о ходе игры */
+#message {
+    font-size: 20px;
+    margin-bottom: 10px;
+    height: 24px;
+    color: #00ffe0;
+}
+
+/* Кнопка перезапуска */
+#resetBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: linear-gradient(90deg, #00ffe0, #1e90ff);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    color: #121212;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#resetBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00ffe0;
+}
+
+
+/* ------------------- ЛАБИРИНТ: ПЕЩЕРА С ФОНАРИКОМ ------------------- */
+#labyrinthGame {
+  text-align: center;
+  margin-top: 50px;
+}
+#maze {
+    display: grid;
+    gap: 2px;
+    margin: 20px auto;
+    background: #111; 
+    padding: 4px;
+    border-radius: 8px;
+    width: max-content;
+}
+
+.cell {
+    width: 50px;
+    height: 50px;
+    background: #111;
+    border-radius: 4px;
+    transition: background 0.3s, transform 0.2s;
+    position: relative;
+}
+
+.wall {
+    background: linear-gradient(45deg,#222,#444);
+    box-shadow: inset 0 0 10px #000;
+}
+
+.player {
+    background: url('../images/player-run.gif') center/cover no-repeat;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255,255,200,0.8);
+}
+
+.exit {
+    background-color: limegreen;
+    box-shadow: 0 0 15px #28a745;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 5px #28a745; }
+    50% { transform: scale(1.2); box-shadow: 0 0 15px #28a745; }
+    100% { transform: scale(1); box-shadow: 0 0 5px #28a745; }
+}
+

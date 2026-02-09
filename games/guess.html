@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Угадай число PRO</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body {
+    background: linear-gradient(120deg, #121212, #1a1a1a);
+    color: #fff;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    color: #00ffe0;
+    text-shadow: 0 0 15px #00ffe0;
+  }
+
+  .game-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: rgba(30,30,30,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #00ffe0;
+    animation: fadeIn 0.7s ease;
+  }
+
+  input[type="number"] {
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    width: 100px;
+    text-align: center;
+    margin-right: 10px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, #00ffe0, #1e90ff);
+    color: #121212;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin: 5px;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00ffe0;
+  }
+
+  .message {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 24px;
+    transition: all 0.3s ease;
+  }
+
+  .highlight {
+    color: #ff4d4d;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff4d4d;
+    animation: pulse 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<h1>🔢 Игра «Угадай число» PRO</h1>
+
+<div class="game-container">
+  <p>Я загадал число от <strong>1 до 100</strong>. Попробуй угадать!</p>
+  <input type="number" id="guessInput" min="1" max="100" placeholder="Ваше число">
+  <button id="guessBtn">Попробовать</button>
+  <button id="restartBtn">Сыграть снова</button>
+  <div class="message" id="message"></div>
+  <div class="message" id="attempts"></div>
+  <div class="message" id="record"></div>
+</div>
+
+<script src="../js/guess.js" defer></script>
+</body>
+</html>
